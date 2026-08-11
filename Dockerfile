@@ -1,5 +1,6 @@
-FROM node:6.9.1-alpine
+FROM node:24-bookworm-slim
 RUN \
-  apk update && \
-  apk add git python py-pip curl && \
-  pip install awscli
+  apt-get update && \
+  apt-get install -y --no-install-recommends \
+    git python3 curl awscli ca-certificates && \
+  rm -rf /var/lib/apt/lists/*
